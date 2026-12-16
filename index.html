@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Erwan Leria — rendering engineer and computer graphics researcher.">
+  <title>Erwan Leria — Rendering Engineer & Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --link-color: #ffffff;
+      --text: #e8f1f7;
+      --muted: #b4c5d2;
+      --line: rgb(135 184 218 / 27%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh; margin: 0; color: var(--text);
+      font: 23px/1.55 "Inter", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 8% 8%, rgb(224 130 69 / 22%), transparent 32rem),
+        radial-gradient(ellipse at 90% 18%, rgb(137 94 190 / 24%), transparent 38rem),
+        linear-gradient(135deg, #102a43 0%, #262a4a 20%, #4c3551 58%, #714b3e 100%);
+      background-attachment: fixed;
+    }
+    body::before { position: fixed; z-index: 0; inset: 0; background: url("resources/hilbert.svg") top center / 100vw 100vw repeat-y; content: ""; opacity: .055; pointer-events: none; }
+    .page { position: relative; z-index: 1; width: min(980px, calc(100% - 2.5rem)); margin: 0 auto; padding: 1rem 0 5rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin: 0 0 3rem; padding: 0 0 .8rem; border: 0; border-bottom: 1px solid var(--line); background: transparent; }
+    a { color: var(--link-color); text-decoration: none; transition: color 160ms ease; }
+    a:hover, a:focus-visible { color: #f5c76a; }
+    a:focus-visible { outline: 2px solid #d09125; outline-offset: 3px; }
+    nav a { padding: .25rem 0; font-size: 22px; font-weight: 600; }
+    nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+    header { display: grid; grid-template-columns: minmax(0, 1fr) 395px; gap: 2rem; align-items: center; }
+    h1, h2, h3 { letter-spacing: -.025em; }
+    h1 { margin: 0; color: #ffffff; font-size: clamp(calc(2.2rem + 8px), calc(7vw + 8px), calc(3.6rem + 8px)); font-weight: 700; line-height: 1.12; }
+    h2 { margin: 0 0 1.1rem; padding: 0 0 .5rem; border: 0; border-bottom: 4px solid rgb(120 185 223 / 48%); color: #ffffff; font-size: 26px; font-weight: 700; }
+    h3 { margin: 0 0 .25rem; color: #ffffff; font-size: 22px; font-weight: 650; }
+    p { margin: .7rem 0; }
+    .role, .meta { color: var(--muted); }
+    .intro { max-width: 700px; margin-top: 1.2rem; }
+    .portrait { display: block; width: 380px; aspect-ratio: 1; object-fit: cover; object-position: center 55%; border: 1px solid rgb(150 210 244 / 35%); border-radius: 50%; box-shadow: 0 14px 36px rgb(0 0 0 / 28%); }
+    section { scroll-margin-top: 1.5rem; }
+    .page > section { margin-top: 2.4rem; }
+    .panel { font-size: 18px; line-height: 1.5; }
+    .panel .links { font-size: 18px; }
+    .panel p { margin: .45rem 0; }
+    .entry + .entry { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .links { color: var(--muted); font-size: 23px; }
+    .links a { margin-right: .8rem; }
+    .research-video { display: block; width: min(100%, 330px); max-height: 200px; margin-top: .55rem; border: 1px solid var(--line); border-radius: 4px; background: #111c28; }
+    .publication-row { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 1rem 1.25rem; align-items: start; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+    .publication-row:first-child { padding-top: 0; }
+    .publication-image { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); }
+    .publication-row-no-media { grid-template-columns: minmax(0, 1fr); }
+    .publication-row .research-video { width: 100%; margin-top: 0; }
+    .publication-copy h3 { margin-bottom: .4rem; }
+    .publication-copy p { margin: .3rem 0; }
+    .publication-authors { color: var(--text); }
+    .publication-venue { color: var(--muted); }
+    .project-feature { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1rem 1.25rem; align-items: start; }
+    .project-thumb { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); }
+    .project-thumb-collage { aspect-ratio: 16 / 9; }
+    footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 22px; }
+    @media (max-width: 620px) { .page { padding-top: 1.4rem; } nav { margin-bottom: 2.5rem; } header { grid-template-columns: 1fr; } .portrait { width: 280px; grid-row: 1; } .publication-row, .project-feature { grid-template-columns: 1fr; } .publication-row .research-video { max-width: 380px; } .project-thumb { width: min(100%, 300px); } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#publications">Publications</a><a href="#projects">Projects</a>
+    </nav>
+
+    <header id="about">
+      <div>
+        <h1>Erwan Leria</h1>
+        <p class="role">Rendering · Graphics · AR/VR · HPC </p>
+        <p class="intro">I am a real-time rendering performance and VFX enthusiast. I have built applications for HPC simulation, real-time high-performance path tracing on GPU servers, stereoscopic rendering for VR headsets, multiview path tracing for near-eye and multiscopic light-field displays, procedural rendering, and image dataset generation.</p>
+        <p class="links"><a href="mailto:leria.erwan@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/erwan-leria/">LinkedIn</a> · <a href="https://orcid.org/0000-0001-5011-299X">ORCID</a> · <a href="https://plenoptima.eu/researchers/esr4/">Research profile</a></p>
+      </div>
+      <img class="portrait" src="resources/profile.jpg" alt="Portrait of Erwan Leria">
+    </header>
+
+    <section id="publications">
+      <h2>Selected Publications</h2>
+      <div class="panel">
+          <article class="publication-row">
+            <video class="research-video" controls preload="metadata" playsinline aria-label="Supplementary video for Scalable Hole-Filling for Real-Time Multi-GPU Light Field Path Tracing">
+              <source src="https://ieeexplore.ieee.org/ielx8/2945/11575570/11480795/supp2-3683358.mp4?arnumber=11480795" type="video/mp4">
+              Your browser does not support embedded video. <a href="https://ieeexplore.ieee.org/ielx8/2945/11575570/11480795/supp2-3683358.mp4?arnumber=11480795">Open the video directly</a>.
+            </video>
+            <div class="publication-copy">
+              <h3>Scalable Hole-Filling for Real-Time Multi-GPU Light Field Path Tracing</h3>
+              <p class="publication-authors">Erwan Leria, Markku Mäkitalo, Pekka Jääskeläinen, Mårten Sjöström</p>
+              <p class="publication-venue"><em>IEEE Transactions on Visualization and Computer Graphics</em>, 2026</p>
+              <p class="links"><a href="https://doi.org/10.1109/TVCG.2026.3683358">Paper</a><a href="https://ieeexplore.ieee.org/ielx8/2945/11575570/11480795/supp2-3683358.mp4?arnumber=11480795">Supplementary video</a></p>
+            </div>
+          </article>
+          <article class="publication-row">
+            <img class="publication-image" src="resources/dynamic-load-balancing.png" alt="Diagram of parallel path-tracing tasks feeding a compositor and display">
+            <div class="publication-copy"><h3>Dynamic Load Balancing for Real-Time Multiview Path Tracing on Multi-GPU Architectures</h3><p class="publication-authors">Erwan Leria, Markku Mäkitalo, Julius Ikkala, Pekka Jääskeläinen</p><p class="publication-venue"><em>Virtual Reality &amp; Intelligent Hardware</em>, 2025</p><p class="links"><a href="https://orcid.org/0000-0001-5011-299X">ORCID</a></p></div>
+          </article>
+          <article class="publication-row">
+            <img class="publication-image" src="resources/Retinal35cm_SM.png" alt="Light-field rendering of a tabletop scene at 35 centimeters">
+            <div class="publication-copy"><h3>Interactive Multi-GPU Light Field Path Tracing Using Multi-Source Spatial Reprojection</h3><p class="publication-authors">Erwan Leria, Markku Mäkitalo, Pekka Jääskeläinen, Mårten Sjöström, Tingting Zhang</p><p class="publication-venue"><em>ACM VRST</em>, 2024</p><p class="links"><a href="https://orcid.org/0000-0001-5011-299X">ORCID</a></p></div>
+          </article>
+          <article class="publication-row">
+            <img class="publication-image" src="resources/bistro_pipeline.png" alt="Bistro scene showing stages of the stereoscopic path-tracing pipeline">
+            <div class="publication-copy"><h3>Real-Time Stereoscopic Image-Parallel Path Tracing</h3><p class="publication-authors">Erwan Leria, Markku Mäkitalo, Pekka Jääskeläinen</p><p class="publication-venue"><em>Electronic Imaging</em>, 2024</p><p class="links"><a href="https://webpages.tuni.fi/vga/publications/Real-Time_Stereoscopic_Image-Parallel_Path_Tracing_Leria2024_preprint.pdf">Preprint</a></p></div>
+          </article>
+          <article class="publication-row publication-row-no-media">
+            <div class="publication-copy"><h3>Real-Time Light Field Path Tracing</h3><p class="publication-authors">Markku Mäkitalo, Erwan Leria, Julius Ikkala, Pekka Jääskeläinen</p><p class="publication-venue"><em>Computer Graphics International</em>, 2022</p></div>
+          </article>
+          <article class="publication-row publication-row-no-media">
+            <div class="publication-copy"><h3>Tauray: A Scalable Real-Time Open-Source Path Tracer for Stereo and Light Field Displays</h3><p class="publication-authors">Julius Ikkala, Markku Mäkitalo, Tuomas Lauttia, Erwan Leria, Pekka Jääskeläinen</p><p class="publication-venue"><em>SIGGRAPH Asia Technical Communications</em>, 2022</p><p class="links"><a href="https://webpages.tuni.fi/vga/publications/Tauray.html">VGA project page</a></p></div>
+          </article>
+        <p class="links"><a href="https://orcid.org/0000-0001-5011-299X">Full publication list on ORCID</a> · <a href="https://researchportal.tuni.fi/en/persons/erwan-leria/">Tampere research portal</a></p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects &amp; Demos</h2>
+      <div class="panel">
+        <article class="entry project-feature">
+          <img class="project-thumb" src="resources/teapot_sponza.png" alt="Tauray rendering purple teapots in the Sponza atrium">
+          <div><h3><a href="https://github.com/vga-group/tauray">Tauray</a></h3>
+          <p>Open-source real-time path tracer focused on scalable, real-time rendering for stereo and light-field displays. Built with C++ and Vulkan as part of the VGA research group at Tampere University.</p>
+          <p class="links"><a href="https://github.com/vga-group/tauray">Source code</a> · <a href="https://webpages.tuni.fi/vga/publications/Tauray.html">VGA project and paper</a></p></div>
+        </article>
+        <article class="entry project-feature">
+          <img class="project-thumb project-thumb-collage" src="resources/shadertoy-collage.jpg" alt="Four Shadertoy renders: the nebula, a black hole, a pink nebula, and a glowing star">
+          <div><h3><a href="https://www.shadertoy.com/user/Leria">Shadertoy — Erwan Leria</a></h3>
+          <p>WebGL/GLSL shader experiments, including a procedural nebula created with fractal Perlin noise and ray marching.</p></div>
+        </article>
+        <article class="entry project-feature">
+          <img class="project-thumb" src="resources/starpu.png" alt="Diagram of StarPU's HPC composition framework, runtime, and accelerator cluster">
+          <div><h3><a href="https://starpu.gitlabpages.inria.fr/">StarPU</a></h3>
+          <p><a href="https://starpu.gitlabpages.inria.fr/market.html">Task Graph Market</a> provides task graph traces for exploring scheduling heuristics with <code>starpu_replay</code>.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <footer>2026 Erwan Leria </footer>
+  </main>
+</body>
+</html>
