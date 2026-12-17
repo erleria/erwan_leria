@@ -66,8 +66,9 @@
     .project-feature { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1rem 1.25rem; align-items: start; }
     .project-thumb { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); }
     .project-thumb-collage { aspect-ratio: 16 / 9; }
+    .project-video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); background: #111c28; }
     footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 22px; }
-    @media (max-width: 620px) { .page { padding-top: 1.4rem; } nav { margin-bottom: 2.5rem; } header { grid-template-columns: 1fr; } .portrait { width: 280px; grid-row: 1; } .publication-row, .project-feature { grid-template-columns: 1fr; } .publication-row .research-video { max-width: 380px; } .project-thumb { width: min(100%, 300px); } }
+    @media (max-width: 620px) { .page { padding-top: 1.4rem; } nav { margin-bottom: 2.5rem; } header { grid-template-columns: 1fr; } .portrait { width: 280px; grid-row: 1; } .publication-row, .project-feature { grid-template-columns: 1fr; } .publication-row .research-video { max-width: 380px; } .project-thumb, .project-video { width: min(100%, 300px); } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
@@ -142,6 +143,15 @@
           <img class="project-thumb" src="resources/starpu.png" alt="Diagram of StarPU's HPC composition framework, runtime, and accelerator cluster">
           <div><h3><a href="https://starpu.gitlabpages.inria.fr/">StarPU</a></h3>
           <p><a href="https://starpu.gitlabpages.inria.fr/market.html">Task Graph Market</a> provides task graph traces for exploring scheduling heuristics with <code>starpu_replay</code>.</p></div>
+        </article>
+        <article class="entry project-feature">
+          <video class="project-video" controls loop preload="metadata" playsinline poster="resources/near-eye-light-field.jpg" aria-label="Near-eye light field display with real-time path tracing demonstration">
+            <source src="resources/near-eye-light-field.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="resources/near-eye-light-field.mp4">Open the video directly</a>.
+          </video>
+          <div><h3>Light field path traced in real-time, visualized in a light field display</h3>
+          <p>The famous position of Kasparov's immortal chess game is shown inside a prototyped near-eye light field display. The plane of focus is driven by a liquid lens traversed by an electrical current. This reproduces the accomodation of the eye. In this video the plane of focus is located in the background, it is then progressively moved to the foreground. With a standard flat screen or a regular VR headset, it would be impossible to focus at different plane with a camera (and bare eye as well). The light field (multiple viewpoints) are path traced at 1 spp with denoising.</p>
+          <p class="links"><a href="https://civit.fi/">CIVIT</a></p></div>
         </article>
       </div>
     </section>
